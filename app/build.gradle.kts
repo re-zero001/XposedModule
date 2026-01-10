@@ -1,11 +1,14 @@
 @file:Suppress("UnstableApiUsage")
 
 import com.android.build.gradle.tasks.PackageAndroidArtifact
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.application")
-    id("org.lsposed.lsplugin.resopt")
-    id("org.lsposed.lsparanoid")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.lsplugin.resopt)
+    alias(libs.plugins.lsplugin.cmaker)
+    alias(libs.plugins.lsparanoid)
 }
 
 lsparanoid {
@@ -59,16 +62,40 @@ android {
         checkReleaseBuilds = false
         abortOnError = true
     }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    packaging {
+        resources {
+            excludes += "**"
+        }
+    }
+
+    androidResources {
+        additionalParameters += arrayOf("--allow-reserved-package-id", "--package-id", "0x64")
+    }
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+        freeCompilerArgs.addAll(
+            "-Xno-param-assertions",
+            "-Xno-call-assertions",
+            "-Xno-receiver-assertions"
+        )
     }
 }
 
 dependencies {
     compileOnly(libs.api)
+    implementation(libs.androidx.annotation)
+    implementation(libs.androidx.documentfile)
+    implementation(libs.ezxhelper.core)
+    implementation(libs.ezxhelper.xposed.api)
 }
 
 afterEvaluate {

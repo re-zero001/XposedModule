@@ -1,6 +1,8 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 plugins {
-    id("com.android.application") version "8.9.2" apply false
-    id("org.lsposed.lsplugin.resopt") version "1.6" apply false
-    id("org.lsposed.lsparanoid") version "0.6.0" apply false
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.lsplugin.resopt) apply false
+    alias(libs.plugins.lsparanoid) apply false
+    alias(libs.plugins.kotlin.android) apply false
 }

@@ -20,8 +20,8 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 -keepattributes RuntimeVisibleAnnotations
--keepclassmembers,allowoptimization class org.irena.xposedmodule.Inject
--keep public class org.irena.xposedmodule.Inject
+-keepclassmembers,allowoptimization class org.irena.xposedmodule.MainHook
+-keep public class org.irena.xposedmodule.MainHook
 # Obfuscate
 -repackageclasses
 -overloadaggressively
