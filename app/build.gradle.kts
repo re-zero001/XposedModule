@@ -91,7 +91,7 @@ kotlin {
 }
 
 dependencies {
-    compileOnly(libs.api)
+    compileOnlyApi(project(":libxposed:api"))
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.documentfile)
     implementation(libs.ezxhelper.core)

@@ -22,6 +22,18 @@
 -keepattributes RuntimeVisibleAnnotations
 -keepclassmembers,allowoptimization class org.irena.xposedmodule.MainHook
 -keep public class org.irena.xposedmodule.MainHook
+
+-keep,allowobfuscation,allowoptimization public class * extends io.github.libxposed.api.XposedModule {
+    public <init>(...);
+    public void onPackageLoaded(...);
+    public void onSystemServerLoaded(...);
+}
+
+-keep class io.github.kyuubiran.ezxhelper.xposed.dsl.HookFactory$*Static$GenericHooker {
+      public static void before(io.github.libxposed.api.XposedInterface$BeforeHookCallback);
+      public static void after(io.github.libxposed.api.XposedInterface$AfterHookCallback);
+}
+
 # Obfuscate
 -repackageclasses
 -overloadaggressively

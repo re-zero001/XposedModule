@@ -3,13 +3,21 @@
 package org.irena.xposedmodule.utils
 
 import io.github.kyuubiran.ezxhelper.core.util.ClassUtil
+import io.github.kyuubiran.ezxhelper.xposed.api.XposedApi
+import org.irena.xposedmodule.logE
 import org.irena.xposedmodule.utils.ReflectCache.getOrCacheFieldEntry
 import org.irena.xposedmodule.utils.ReflectCache.getOrCacheMethodEntry
 import org.irena.xposedmodule.utils.ReflectCache.invokeResolved
-import org.irena.xposedmodule.bridge.Xposed
-import org.irena.xposedmodule.logE
+import java.lang.reflect.Constructor
 import java.lang.reflect.Member
 import java.lang.reflect.Method
+import kotlin.collections.forEach
+import kotlin.collections.joinToString
+import kotlin.getOrElse
+import kotlin.jvm.javaClass
+import kotlin.let
+import kotlin.onFailure
+import kotlin.runCatching
 
 // region Method
 
@@ -52,7 +60,10 @@ inline fun <T> Class<*>.callSAs(methodName: String, vararg params: Any?): T? {
 }
 
 inline fun Member.callOrigin(receiver: Any?, vararg args: Any?) =
-    Xposed.invokeOriginalMethod(this, receiver, args)
+    XposedApi.invokeOrigin(this as Method, receiver, *args)
+
+inline fun <T:Any> Constructor<T>.callOrigin(receiver: T, vararg args: Any?) =
+    XposedApi.invokeOrigin(this, receiver, *args)
 
 // endregion
 
@@ -122,7 +133,7 @@ inline fun <T> Class<*>.getObjSAs(name: String): T? = getObjS(name) as? T
 
 inline fun Class<*>.newInst(vararg args: Any?) = ClassUtil.newInstanceBestMatch(this, *args)
 
-inline fun Class<*>.newInstArray(args: Array<Any?>): Any? =
+inline fun Class<*>.newInstArray(args: Array<Any?>): Any =
     ClassUtil.newInstanceBestMatch(this, *args)
 
 inline fun <T> Class<*>.newInstAs(vararg args: Any?): T? = newInst(*args) as? T
@@ -152,7 +163,7 @@ inline fun ClassLoader.findClassOf(vararg names: String): Class<*> {
 }
 
 inline fun Method.deoptimize() {
-    Xposed.deoptimizeMethod(this)
+    XposedApi.deoptimize(this)
 }
 
 fun Class<*>.deoptimize(name: String) {

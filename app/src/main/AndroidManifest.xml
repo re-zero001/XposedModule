@@ -4,23 +4,7 @@
 
     <application
         android:label="@string/app_name"
+        android:description="@string/description"
         tools:ignore="MissingApplicationIcon">
-
-        <meta-data
-            android:name="XposedModule"
-            android:value="true" />
-        <meta-data
-            android:name="xposeddescription"
-            android:value="xposedmodule" />
-        <meta-data
-            android:name="xposedminversion"
-            android:value="93" />
-        <meta-data
-            android:name="xposedsharedprefs"
-            android:value="true" />
-        <meta-data
-            android:name="xposedscope"
-            android:resource="@array/need_module" />
-
     </application>
 </manifest>

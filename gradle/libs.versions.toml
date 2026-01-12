@@ -1,15 +1,13 @@
 [versions]
-api = "82"
 agp = "8.13.2"
 kotlin = "2.3.0"
 androidx-documentfile = "1.1.0"
 androidx-annotation = "1.9.1"
-ezxhelper = "3.0.1"
+ezxhelper = "3.1.0-rc1"
 
 [libraries]
-api = { module = "de.robv.android.xposed:api", version.ref = "api" }
 ezxhelper-core = { module = "io.github.kyuubiran.ezxhelper:core", version.ref = "ezxhelper" }
-ezxhelper-xposed-api = { module = "io.github.kyuubiran.ezxhelper:xposed-api-82", version.ref = "ezxhelper" }
+ezxhelper-xposed-api = { module = "io.github.kyuubiran.ezxhelper:xposed-api-100", version.ref = "ezxhelper" }
 androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "androidx-documentfile" }
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidx-annotation" }
 
